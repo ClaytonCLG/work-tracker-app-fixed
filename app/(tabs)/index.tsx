@@ -55,8 +55,8 @@ export default function CalendarScreen() {
     const map = new Map<string, typeof workDays[0]>();
     for (const d of workDays) {
       let key: string;
-      if (d.workDate instanceof Date) {
-        key = d.workDate.toISOString().split("T")[0];
+      if (d.workDate && typeof d.workDate === 'object' && 'toISOString' in d.workDate) {
+        key = (d.workDate as any).toISOString().split("T")[0];
       } else if (typeof d.workDate === "string") {
         key = d.workDate.split("T")[0];
       } else {

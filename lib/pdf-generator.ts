@@ -462,11 +462,12 @@ export async function downloadPDFFromHTML(html: string, filename: string = "rela
     const { Share, Platform } = await import("react-native");
     const FileSystem = await import("expo-file-system").catch(() => null);
 
-    if (FileSystem) {
-      const fileUri = `${FileSystem.default.documentDirectory}${filename}`;
-      await FileSystem.default.writeAsStringAsync(fileUri, html, {
-        encoding: FileSystem.default.EncodingType.UTF8,
-      });
+    if (FileSystem && FileSystem.default) {
+      const docDir = (FileSystem.default as any).documentDirectory || (FileSystem as any).documentDirectory;
+      const fileUri = `${docDir}${filename}`;
+      const encoding = (FileSystem.default as any).EncodingType?.UTF8 || (FileSystem as any).EncodingType?.UTF8 || 'utf8';
+      const writeAsync = FileSystem.default?.writeAsStringAsync || (FileSystem as any).writeAsStringAsync;
+      await writeAsync(fileUri, html, { encoding });
       await Share.share({
         url: fileUri,
         title: "Relatório de Dias Trabalhados",

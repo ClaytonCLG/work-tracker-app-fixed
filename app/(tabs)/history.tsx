@@ -6,9 +6,6 @@ import { trpc } from "@/lib/trpc";
 import { MONTH_NAMES } from "@/shared/types";
 import { formatCurrency, parseDateParts, computeOverallSummary } from "@/lib/store";
 import { generatePDFHTML, downloadPDFFromHTML } from "@/lib/pdf-generator";
-import { generatePremiumPDFHTML } from "@/lib/pdf-generator-premium";
-import { blockchainService } from "@/lib/blockchain-service";
-import { sendReportEmail } from "@/server/email-service";
 import * as Haptics from "expo-haptics";
 
 type MonthGroup = {
